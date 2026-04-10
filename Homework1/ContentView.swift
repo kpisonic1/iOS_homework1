@@ -8,14 +8,20 @@
 import SwiftUI
 
 struct ContentView: View {
+    let articles = Article.mocks
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            ScrollView {
+                LazyVStack(spacing: 20) {
+                    ForEach(articles) { article in
+                        ArticleView(article: article)
+                    }
+                }
+                .padding()
+            }
+            .navigationTitle("Articles")
         }
-        .padding()
     }
 }
 
